@@ -1,0 +1,305 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>METALAYER</title>
+<style>
+:root{--ink:#20211f;--muted:#6f7069;--paper:#f3efe4;--paper-2:#fffaf0;--line:#20211f;--soft:#c7c0b0;--accent:#e85d3f;--accent-dark:#a63825;--green:#2e6c55;--blue:#315d86;--purple:#6b527e;--yellow:#efc65a;--rose:#f5e2dc;--sh:5px 5px 0 var(--ink);--sh2:3px 3px 0 var(--ink);--sans:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Segoe UI",sans-serif;--mono:"SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 var(--sans)}
+header.top{display:flex;align-items:end;justify-content:space-between;gap:1rem;padding:1.2rem 2rem .9rem;border-bottom:3px solid var(--ink)}
+.brand .eyebrow{margin:0 0 .25rem}.brand h1{margin:0;font:900 clamp(1.5rem,3vw,2.4rem)/.95 var(--mono);letter-spacing:-.06em}
+.eyebrow{color:var(--accent-dark);font:700 .69rem/1.2 var(--mono);letter-spacing:.13em;text-transform:uppercase}
+.live{display:flex;align-items:center;gap:.6rem;padding:.6rem .9rem;border:2px solid var(--ink);background:var(--paper-2);box-shadow:var(--sh2);font:.78rem var(--mono);color:var(--muted)}
+.live b{color:var(--ink)}.dot{width:10px;height:10px;background:var(--green);box-shadow:0 0 0 3px rgba(46,108,85,.2)}
+nav.tabs{display:flex;flex-wrap:wrap;gap:.6rem;padding:.9rem 2rem;border-bottom:3px solid var(--ink)}
+nav.tabs button{min-height:40px;padding:.5rem .8rem;border:2px solid var(--ink);background:var(--paper);color:var(--ink);cursor:pointer;font:800 .7rem var(--mono);text-transform:uppercase;letter-spacing:.04em;box-shadow:var(--sh2)}
+nav.tabs button.on{background:var(--ink);color:#fff}nav.tabs button:hover{background:var(--rose)}nav.tabs button.on:hover{background:var(--ink)}
+nav.tabs .grain{margin-left:auto;display:inline-flex;align-items:center;gap:.3rem}nav.tabs .grain .gl{font:.7rem var(--mono);color:var(--muted);margin-right:.2rem}nav.tabs .grain button{min-height:32px;padding:.3rem .6rem;box-shadow:none}
+main{padding:1.6rem 2rem 4rem;min-width:0}
+section{display:none}section.on{display:block}
+h1.pg{margin:0 0 1rem;font:900 clamp(1.4rem,2.6vw,2.2rem)/1 var(--mono);letter-spacing:-.05em}
+h2{margin:0 0 .8rem;padding-bottom:.5rem;border-bottom:3px solid var(--ink);font:850 1.05rem/1.2 var(--mono);letter-spacing:-.02em}
+h3{margin:1rem 0 .4rem;color:var(--accent-dark);font:700 .69rem/1.2 var(--mono);letter-spacing:.13em;text-transform:uppercase}
+.px{font:700 .66rem/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.grid{display:grid;gap:1rem}.g2{grid-template-columns:repeat(auto-fit,minmax(440px,1fr))}.g3{grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}.g4{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.box{background:var(--paper-2);border:3px solid var(--ink);box-shadow:var(--sh);padding:1rem 1.1rem;margin-bottom:1.1rem;min-width:0;overflow-wrap:anywhere}
+.tile{min-height:100px;padding:.9rem 1rem;border:3px solid var(--ink);background:var(--paper-2);box-shadow:var(--sh)}
+.tile .l{display:block;margin-bottom:.5rem;font:700 .68rem var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.tile .v{font:900 1.7rem/1 var(--mono);letter-spacing:-.04em}
+.tile.pk{background:var(--accent);color:#fff}.tile.pk .l{color:#fff}.tile.cy .v{color:var(--blue)}.tile.yl .v{color:var(--accent-dark)}.tile.or .v{color:var(--purple)}
+.bars .row{display:grid;grid-template-columns:190px 1fr 54px;align-items:center;gap:.6rem;margin:.25rem 0}
+.bars .k{font:.8rem var(--mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bars .b{height:14px;background:var(--c,var(--green));border:2px solid var(--ink);box-shadow:2px 2px 0 var(--ink)}
+.bars .n{font:700 .74rem var(--mono);text-align:right}
+table{border-collapse:collapse;width:100%;font-size:.86rem}
+th,td{text-align:left;padding:.45rem .55rem;border-bottom:2px solid var(--soft);vertical-align:top}
+th{position:sticky;top:0;background:var(--paper-2);font:800 .62rem var(--mono);text-transform:uppercase;letter-spacing:.08em;cursor:pointer;user-select:none;white-space:nowrap;border-bottom:3px solid var(--ink)}
+tr.click{cursor:pointer}tbody tr:hover td{background:var(--rose)}
+.scroll{max-height:560px;overflow:auto;border:2px solid var(--ink);background:var(--paper-2)}
+input,select,button.ui{font:.86rem var(--sans);padding:.45rem .6rem;border:2px solid var(--ink);background:var(--paper-2);color:var(--ink);box-shadow:var(--sh2);outline:none}
+button.ui{cursor:pointer;font:800 .7rem var(--mono);text-transform:uppercase}
+button.ui:hover{background:var(--rose)}
+label{font:.8rem var(--mono)}
+.toolbar{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin-bottom:.8rem;padding:.7rem;border:2px solid var(--ink);background:var(--paper);box-shadow:var(--sh2)}
+.chip{display:inline-block;padding:.18rem .42rem;margin:.15rem .3rem .15rem 0;background:var(--ink);color:#fff;font:800 .62rem var(--mono);letter-spacing:.04em;border:2px solid var(--ink)}
+.chip.a{cursor:pointer}.chip.a:hover{background:var(--accent);border-color:var(--accent)}
+.chip.soft{background:var(--paper);color:var(--ink)}.chip.soft:hover{background:var(--rose)}
+.chip.off{opacity:.32}
+.mut{color:var(--muted)}.pk{color:var(--accent)}.cy{color:var(--blue)}.yl{color:var(--accent-dark)}.gr{color:var(--green)}
+a{color:var(--blue);text-decoration:none;border-bottom:2px solid rgba(49,93,134,.35);cursor:pointer}a:hover{color:var(--accent-dark);border-color:var(--accent)}
+.k{display:inline-block;min-width:120px;color:var(--muted);font:.74rem var(--mono);text-transform:uppercase;letter-spacing:.06em}
+canvas{display:block;width:100%;background:var(--paper-2);outline:2px solid var(--ink);max-width:100%}
+.empty{color:var(--muted);padding:.6rem;font:.8rem var(--mono)}
+.legend{display:flex;flex-wrap:wrap;gap:.6rem;font:.72rem var(--mono);margin:.6rem 0}
+.legend i{display:inline-block;width:12px;height:12px;border:2px solid var(--ink);margin-right:.3rem;vertical-align:-2px}
+.glay{display:grid;grid-template-columns:220px minmax(0,1fr);gap:1rem;align-items:start;min-width:0}
+.glay.details-open{grid-template-columns:220px minmax(0,1fr) 290px}
+.glay.clusters-closed{grid-template-columns:minmax(0,1fr)}
+.glay.clusters-closed.details-open{grid-template-columns:minmax(0,1fr) 290px}
+.graph-main,.graph-viewport{min-width:0}.graph-viewport{height:max(760px,calc(100dvh - 270px));position:relative}
+#gcv{width:100%;height:100%;touch-action:none}#gcomms{max-height:calc(100dvh - 280px);overflow:auto}
+.slay{display:grid;grid-template-columns:250px minmax(0,1fr) 330px;gap:1rem;align-items:start;min-width:0}
+#sviewport{height:max(720px,calc(100dvh - 300px));position:relative}#scv{width:100%;height:100%;touch-action:none;cursor:grab}
+#stip{position:absolute;pointer-events:none;display:none;background:var(--paper-2);border:2px solid var(--ink);padding:.4rem .6rem;font-size:.78rem;max-width:380px;box-shadow:var(--sh2);z-index:2}
+#sclusters{max-height:calc(100dvh - 330px);overflow:auto;font-size:.82rem}#sside{max-height:calc(100dvh - 330px);overflow:auto;font-size:.84rem}
+.sroot{margin:.35rem 0}.sroot .hd{display:flex;align-items:center;gap:.4rem;cursor:pointer;font-weight:700}.ssub{margin-left:1rem;display:flex;gap:.4rem;align-items:center;cursor:pointer;padding:1px 0;font-size:.78rem}
+.sroot .hd:hover,.ssub:hover,.snb:hover{color:var(--accent)}.sw{width:11px;height:11px;border:1px solid var(--ink);display:inline-block;flex:none}.cnt{margin-left:auto;color:var(--muted);font:.7rem var(--mono);white-space:nowrap}
+.snb{font-size:.8rem;padding:2px 0;border-bottom:1px dotted var(--soft);cursor:pointer}.snb b{font:.68rem var(--mono);color:var(--muted);margin-right:.4rem}
+.saxis-legend{display:flex;align-items:center;gap:.6rem;font-size:.82rem;margin:0 0 .6rem;flex-wrap:wrap}.saxis-legend i{display:inline-block;width:220px;height:12px;border:1px solid var(--ink);background:linear-gradient(90deg,#315d86,#d9d4c4,#a63825)}
+#scustom{border:2px solid var(--ink);background:var(--paper-2);padding:.5rem .8rem;margin:0 0 .8rem;font-size:.84rem}#scustom summary{cursor:pointer;font-weight:700}
+.scustom-grid{display:grid;grid-template-columns:1fr 1fr;gap:.5rem .8rem;margin-top:.5rem}.scustom-grid textarea{width:100%;font:.8rem var(--mono);border:1px solid var(--ink);background:var(--paper);padding:.3rem}
+#slegend{max-height:300px;overflow:auto}.slg{display:flex;align-items:center;gap:.4rem;font-size:.78rem;padding:1px 2px;cursor:pointer}.slg span:nth-child(2){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.slg.hd{font-weight:700;margin-top:.3rem}.slg.sub{margin-left:.9rem}.slg:hover{color:var(--accent)}.slg.on{background:var(--rose);outline:1px solid var(--ink)}
+.srow{display:flex;justify-content:space-between;align-items:baseline;gap:.6rem;font-size:.8rem}.srow .cnt{margin-left:0;flex:none}
+.sspark{display:block;width:100%;height:64px;border-bottom:1px dotted var(--soft);margin:.15rem 0 .35rem}
+.sbar{display:flex;align-items:center;gap:.4rem;font-size:.78rem;margin:2px 0}.sbar i{display:inline-block;height:9px;background:var(--ink);flex:none}.sbar span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.xlay{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:1rem;align-items:start;min-width:0}#xstage{min-width:0}
+.xpane{display:none}.xpane.on{display:block}#x-side.on{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.xhalf{min-width:0}.xcap{font-size:.78rem;color:var(--muted);margin:0 0 .35rem}.xcap b{color:var(--ink)}
+.xvp{height:max(560px,calc(100dvh - 380px));position:relative;border:2px solid var(--ink);background:var(--paper-2)}.xvp canvas{width:100%;height:100%;touch-action:none;cursor:crosshair;display:block}#xcvD{cursor:grab}
+.dtrends{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:.4rem 1rem;margin:.3rem 0}.dtrend svg{display:block;width:100%;height:auto;max-width:560px;border-bottom:1px dotted var(--soft)}.dtrend .srow{margin-bottom:.1rem}
+#xdrag{display:flex;gap:.3rem}#xdrag button.on{background:var(--ink);color:var(--paper)}
+#xtabs{display:flex;gap:.3rem}#xtabs button.on{background:var(--ink);color:var(--paper)}
+#xlegend{margin-top:.5rem;font-size:.76rem;max-height:84px;overflow:auto}.xchip{display:inline-flex;align-items:center;gap:.25rem;margin:1px .5rem 1px 0;cursor:pointer;white-space:nowrap}.xchip:hover{color:var(--accent)}.xchip.on{font-weight:800;text-decoration:underline}
+#xside{max-height:calc(100dvh - 300px);overflow:auto;font-size:.84rem}#xside h3{font:800 .68rem var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin:.9rem 0 .3rem}#xside a{cursor:pointer}
+.xhelp{margin:.4rem 0 .6rem;padding-left:1.1rem;font-size:.8rem}.xhelp li{margin:.2rem 0}
+.xbar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.4rem;align-items:center;margin:2px 0;cursor:pointer;font-size:.78rem}.xbar .t{position:relative;padding:1px 5px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.xbar .t i{position:absolute;left:0;top:0;bottom:0;background:var(--soft);z-index:0}.xbar .t span{position:relative;z-index:1}.xbar .cnt{margin-left:0}
+.xmx{border-collapse:collapse;font-size:.74rem}.xmx th,.xmx td{border:1px solid var(--soft);padding:2px 6px;text-align:right;white-space:nowrap;cursor:pointer}.xmx th{background:var(--paper-2);font-weight:700}
+.xmx th.rowh{text-align:left;max-width:200px;overflow:hidden;text-overflow:ellipsis}.xmx th.colh{writing-mode:vertical-rl;text-align:left;height:170px;vertical-align:bottom;padding:6px 3px}.xmx td{min-width:36px}.xmx td:hover,.xmx th:hover{outline:2px solid var(--ink);outline-offset:-2px}
+#xhits{position:absolute;z-index:9;background:var(--paper-2);border:2px solid var(--ink);box-shadow:var(--sh2);max-height:300px;overflow:auto;width:420px;display:none;margin-top:2.2rem}#xhits div{padding:3px 9px;cursor:pointer;font-size:.8rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#xhits div:hover{background:var(--rose)}#xhits small{color:var(--muted)}
+#xtip{position:fixed;pointer-events:none;display:none;background:var(--paper-2);border:2px solid var(--ink);padding:.35rem .55rem;font-size:.76rem;max-width:380px;box-shadow:var(--sh2);z-index:20}
+@media(max-width:1100px){.xlay{grid-template-columns:minmax(0,1fr)}#x-side.on{grid-template-columns:1fr}}
+#sside h3{font:800 .68rem var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin:.9rem 0 .3rem}
+@media (max-width:1100px){.slay{grid-template-columns:minmax(0,1fr)}#sviewport{height:70vh}}
+#gdetail{display:none}.details-open #gdetail{display:block}.clusters-closed #gcluster{display:none}
+#gside{max-height:calc(100dvh - 180px);overflow:auto}.comm-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.35rem;margin:.4rem 0;align-items:start}
+.comm-select{width:100%;text-align:left;border:2px solid transparent;background:transparent;padding:.3rem;color:var(--ink);cursor:pointer;font:inherit;overflow-wrap:anywhere}.comm-select[aria-pressed=true]{border-color:var(--ink);background:var(--rose)}
+.comm-select:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:3px}.comm-row label{padding:.5rem 0;font-size:.66rem}
+.comm-group{border-bottom:1px solid var(--soft);padding-bottom:.35rem}.comm-group:last-child{border-bottom:0}
+.text-button{border:0;border-bottom:1px solid currentColor;background:transparent;padding:.1rem 0;color:var(--blue);font:inherit;text-align:left;cursor:pointer;overflow-wrap:anywhere}.text-button:hover{color:var(--accent-dark)}
+.child-toggle{font-size:.72rem;margin:0 0 .35rem .4rem}.comm-children{border-left:2px solid var(--soft);margin:.15rem 0 .4rem .55rem;padding-left:.4rem}.comm-children[hidden]{display:none}
+.child-select{font-size:.73rem;margin:.15rem 0}.child-select b{font-weight:600}.child-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:.35rem}.child-count{display:block;font-size:.68rem;color:var(--muted);padding-left:.75rem}
+.cluster-title{font-size:.8rem}.cluster-representatives{display:block;font-size:.7rem;line-height:1.5;color:var(--muted);margin:.12rem 0;overflow-wrap:anywhere}.child-select .cluster-representatives{padding-left:.75rem;font-size:.66rem}
+.graph-path{display:flex;align-items:center;flex-wrap:wrap;gap:.4rem;margin-bottom:.3rem}.graph-path .ui{margin-left:.25rem}.relation-neighbors{margin-top:.4rem}.relation-neighbors .ui{margin:.2rem .25rem .2rem 0}
+.hierarchy-path{margin-top:.7rem;font-size:.78rem;line-height:1.8}.hierarchy-reference{font-size:.7rem;margin-top:.5rem;color:var(--muted)}.hierarchy-reference summary{cursor:pointer}.hierarchy-reference code{display:block;overflow-wrap:anywhere;white-space:normal;font-size:.66rem}.hierarchy-reference .mut{margin-top:.3rem}
+#glevel{font-size:.75rem;padding:.3rem;max-width:110px}#glevel:disabled{opacity:.55;cursor:default}
+#grelations{margin:0 0 .7rem;padding:.55rem .7rem;border-left:3px solid var(--accent);font-size:.78rem;overflow-wrap:anywhere}#grelations:empty{display:none}
+#pg-graph .toolbar input[type=text],#gq{min-width:0!important;width:min(240px,100%)}#gstat{font-size:.72rem}
+body.graph-expanded{overflow:hidden}body.graph-expanded #pg-graph{position:fixed;inset:0;z-index:100;background:var(--paper);padding:1rem;overflow:auto}
+body.graph-expanded #pg-graph h1.pg{font-size:1.25rem;margin-bottom:.6rem}body.graph-expanded .graph-viewport{height:calc(100dvh - 155px);min-height:240px}
+@media(max-width:1050px){.glay,.glay.details-open{grid-template-columns:180px minmax(0,1fr)}.glay.clusters-closed,.glay.clusters-closed.details-open{grid-template-columns:minmax(0,1fr)}#gdetail{grid-column:1/-1}#gside{max-height:360px}}
+@media(max-width:600px){.glay,.glay.details-open{grid-template-columns:minmax(0,1fr);position:relative}#gcluster{position:absolute;top:0;left:0;width:min(220px,80%);z-index:3}#gcomms{max-height:350px}#gcluster .box{margin-bottom:0}.toolbar>*{max-width:100%}body.graph-expanded #pg-graph{padding:.65rem}}
+.qgrid{display:grid;gap:2px;font:.7rem var(--mono)}
+.cellbar{height:100%;background:var(--green)}
+.hint{font:.72rem var(--mono);color:var(--muted);margin-top:.4rem}
+.sent{display:flex;height:16px;border:2px solid var(--ink);min-width:60px}
+.sent i{display:block;height:100%}
+.sent .p{background:var(--green)}.sent .u{background:var(--soft)}.sent .n{background:var(--accent)}
+@media(max-width:700px){header.top{align-items:start;flex-direction:column;padding:1rem}nav.tabs{padding:1rem}main{padding:1rem 1rem 3rem}.g2,.g3{grid-template-columns:minmax(0,1fr)}.bars .row{grid-template-columns:120px 1fr 42px}}
+/* 地形视图（图谱页、语义地图页、对照页双层视图共用）：平面部分按 .tmode 显隐 */
+.tsw{display:inline-flex;gap:0}.tsw button.ui{box-shadow:none}.tsw button.ui+button.ui{border-left-width:0}.tsw button.ui.on{background:var(--ink);color:var(--paper)}
+#pg-graph:not(.tmode) #gterrain,#pg-semantic:not(.tmode) #sterrain{display:none}
+#pg-graph.tmode #glay,#pg-graph.tmode #grelations,#pg-graph.tmode .toolbar>:not(#gview){display:none}
+#pg-semantic.tmode #slay,#pg-semantic.tmode #saxis,#pg-semantic.tmode #scustom,#pg-semantic.tmode #scontrast,#pg-semantic.tmode .toolbar>:not(#sview){display:none!important}
+.tlay{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:1rem;align-items:start;min-width:0}
+.topts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:.9rem;align-items:center;padding:.5rem .7rem;border:2px solid var(--ink);background:var(--paper);box-shadow:var(--sh2)}
+.t-og{display:inline-flex;gap:.25rem;align-items:center}.t-ol{font:.72rem var(--mono);color:var(--muted);margin-right:.2rem}.t-og button.ui{box-shadow:none;padding:.3rem .5rem}.t-og button.ui.on{background:var(--ink);color:var(--paper)}
+.t-q{font:.8rem var(--sans)!important;padding:.3rem .5rem!important;width:15rem;box-shadow:none!important}
+.tvp{height:max(560px,calc(100dvh - 300px));position:relative;border:2px solid var(--ink);background:var(--paper-2)}.tvp canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+.tside{max-height:max(560px,calc(100dvh - 300px));overflow:auto;font-size:.84rem}.tside h2{font-size:1rem;margin:.9rem 0 .2rem}.tside h3,#xside .t-h3{font:800 .68rem var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin:.9rem 0 .3rem}.tside p{margin:.35rem 0 .6rem}.tside ul{padding-left:1.1rem;font-size:.8rem}
+.t-bar{display:grid;grid-template-columns:1fr auto;gap:.5rem;align-items:center;margin:.18rem 0;font-size:.78rem}.t-bar .t{position:relative;padding:.12rem .35rem;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.t-bar .t i{position:absolute;left:0;top:0;bottom:0;opacity:.28}.t-bar .t span{position:relative}.t-bar b{font:500 .74rem var(--mono);white-space:nowrap}
+.t-lgs{display:flex;flex-wrap:wrap;gap:.25rem .7rem;font-size:.76rem;margin:.3rem 0}.t-lg{display:inline-flex;align-items:center;gap:.3rem}.t-lg .sw,.t-sp .sw{display:inline-block;width:.8rem;height:.8rem;border:1px solid rgba(0,0,0,.25)}
+.t-grad{height:.7rem;border:1px solid var(--soft);margin-top:.4rem}.t-gl{display:flex;justify-content:space-between;font:.7rem var(--mono);color:var(--muted)}
+.t-spk{display:grid;gap:.15rem}.t-sp{display:grid;grid-template-columns:.9rem 1fr 7.5rem;gap:.4rem;align-items:center;font-size:.76rem;cursor:pointer;padding:.1rem .2rem}.t-sp.on{background:var(--rose);outline:1.5px solid var(--ink)}.t-sp:hover{background:rgba(0,0,0,.04)}
+.t-bs{display:flex;align-items:flex-end;gap:2px;height:1.1rem}.t-bs i{flex:1;background:var(--ink);opacity:.55;min-height:1px}
+.t-hov{position:fixed;pointer-events:none;display:none;width:14px;height:14px;margin:-7px 0 0 -7px;border:2px solid #d6a028;border-radius:50%;box-shadow:0 0 0 1px rgba(0,0,0,.45);z-index:29}
+.t-cl{font-size:.8rem;line-height:1.7}.t-cl a,.t-sub{cursor:pointer}.t-subs{display:grid;gap:.12rem}.t-sub{display:grid;grid-template-columns:.9rem 1fr auto;gap:.4rem;align-items:center;font-size:.76rem;padding:.1rem .2rem}.t-sub:hover{background:rgba(0,0,0,.04)}.t-sub .sw{display:inline-block;width:.8rem;height:.8rem;border:1px solid rgba(0,0,0,.25)}.t-sub .v{font:.7rem var(--mono);color:var(--muted);white-space:nowrap}
+.t-tip{position:fixed;pointer-events:none;display:none;background:var(--paper-2);border:2px solid var(--ink);padding:.4rem .6rem;font-size:.76rem;max-width:370px;box-shadow:var(--sh2);z-index:30}
+.xdhead{display:flex;flex-wrap:wrap;gap:.9rem;align-items:center;margin:0 0 .4rem}#xcvDT{cursor:grab}
+#x-deck[data-mode="flat"] .xd-terrain,#x-deck[data-mode="flat"] #xcvDT,#x-deck[data-mode="terrain"] .xd-flat,#x-deck[data-mode="terrain"] #xcvD{display:none}
+@media(max-width:1100px){.tlay{grid-template-columns:minmax(0,1fr)}.tside{max-height:none}}
+/* 公司页 */
+#co-table{max-height:calc(100dvh - 330px)}#co-table td{vertical-align:middle}#co-detail details{margin:.35rem 0}#co-detail summary{cursor:pointer}#co-detail .snb{cursor:default}#co-detail .snb a{cursor:pointer}
+.co-split{display:grid;grid-template-columns:minmax(0,1080px) minmax(260px,1fr);gap:1.2rem;align-items:start}.co-side h3:first-child{margin-top:0}.co-side .dtrend{margin-bottom:.6rem}.co-side .dtrend svg{max-width:560px}.co-themes{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:0 1.2rem}
+@media(max-width:1300px){.co-split{grid-template-columns:minmax(0,1fr)}}
+.co-how{font-size:.84rem;margin:0 0 .6rem;padding:.5rem .7rem;border-left:3px solid var(--accent);background:var(--paper)}.co-ctl{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;margin:0 0 .5rem}
+.co-form{border:2px solid var(--ink);background:var(--paper);padding:.6rem .8rem;margin:0 0 .7rem}.co-ev{border:2px solid var(--ink);background:var(--paper);padding:.55rem .8rem;margin:.5rem 0;font-size:.86rem}.co-ev h3{margin:.2rem 0 .3rem}
+.co-pick{cursor:pointer;padding:.25rem .35rem;border:2px solid transparent}.co-pick:hover{border-color:var(--ink);background:var(--rose)}#co-chart .co-pt,#co-chart .co-hit{cursor:pointer}#co-axes button.ui{text-transform:none}
+#co-detail .xchip.co-off{opacity:.35;text-decoration:line-through}#co-detail .tsw button.ui{padding:.3rem .55rem}#co-detail .legend{margin:.4rem 0}
+.co-sent{margin:.15rem 0 .35rem 3.4rem}.co-quote{font-size:.8rem;color:var(--ink);border-left:3px solid var(--line,#c7c0b0);padding:.1rem .5rem;margin:.15rem 0;background:rgba(0,0,0,.025)}.co-sent-stat{margin-left:.3rem}
+.co-level{font-size:.86rem;margin:.45rem 0;padding:.4rem .7rem;border:2px solid var(--ink);background:var(--paper)}.co-dot{display:inline-block;width:.7rem;height:.7rem;margin-right:.35rem;vertical-align:-1px}
+#co-compare{margin:.7rem 0 .4rem}#co-compare .xchip{cursor:pointer;display:inline-flex;align-items:center;gap:.3rem;padding:.15rem .45rem;border:2px solid var(--ink);background:var(--paper);font-size:.82rem}#co-compare .xchip i{display:inline-block;width:.7rem;height:.7rem}#co-corr{margin:.6rem 0}#co-corr>summary,#co-readings-box>summary{cursor:pointer;font-weight:700}#co-corr a,#co-rank tr.click{cursor:pointer}
+.co-st-solid{font-weight:700;color:#2e6c55}.co-st-doubt{color:#8a6d1f}.co-st-chance{color:#7b756a}#co-scope button.ui:disabled{opacity:.4;cursor:not-allowed}#co-rank .tsw button.ui{text-transform:none;padding:.3rem .55rem}
+#co-reading button.ui.on{background:var(--ink);color:var(--paper)}#co-reading .tsw button.ui{text-transform:none}#co-coverage a,#co-read-aspects button{cursor:pointer}
+/* 排行页 */
+#pg-rank .toolbar label{display:inline-flex;align-items:center;gap:.3rem}#pg-rank .tsw button.ui{text-transform:none;padding:.35rem .55rem}#pg-rank .t-ol{margin-right:-.3rem}#pg-rank .toolbar input[type=number]{padding:.4rem .45rem}
+#rk-src{display:inline-flex;flex-wrap:wrap;gap:.2rem .7rem;align-items:center;font:.76rem var(--mono)}#rk-src label{font:.76rem var(--mono);gap:.2rem}
+#rk-custom{border:2px solid var(--ink);background:var(--paper-2);padding:.5rem .8rem;margin:0 0 .8rem;font-size:.84rem}#rk-custom summary{cursor:pointer;font-weight:700}
+#rk-out .scroll{max-height:none}#rk-out td{vertical-align:middle}#rk-out td.num{white-space:nowrap;font:.78rem var(--mono)}#rk-out h3{margin:.2rem 0 .4rem}#rk-out .chip{margin:0 0 0 .2rem}
+</style></head><body>
+<header class="top"><div class="brand"><div class="eyebrow">概念共现 · 主题结构 · 时间演变</div><h1>METALAYER</h1></div><div class="live" id="hud"></div></header>
+<nav class="tabs" id="nav"></nav>
+<main id="main">
+<section id="pg-audit"><h1 class="pg">全库审计</h1>
+  <div class="box" style="border-color:var(--accent)"><div class="mut" style="font-size:.9rem">下面每一块都是对全部概念或全部概念对做一次扫描。搜索工具一次只能查一个词，而这些问题的答案恰恰是「你不知道该查哪个词」。</div></div>
+  <div id="au"></div>
+</section>
+<section id="pg-overview"><h1 class="pg">全库结构</h1><div id="ov"></div></section>
+<section id="pg-company"><h1 class="pg">公司</h1>
+  <div id="co-listview">
+    <div class="toolbar">
+      <input id="co-q" placeholder="搜公司名、代码或中文名，回车打开第一家" style="min-width:280px" autocomplete="off">
+      <label for="co-tier">层级 <select id="co-tier"></select></label>
+      <label for="co-sector">行业 <select id="co-sector"></select></label>
+      <label for="co-group">覆盖组 <select id="co-group"></select></label>
+      <label for="co-basis">认定依据 <select id="co-basis"></select></label>
+      <label><input type="checkbox" id="co-all"> 含默认清单之外的公司</label>
+      <span class="mut" id="co-stat"></span>
+    </div>
+    <div class="box"><h2>横向排行</h2><div class="mut" style="font-size:.82rem;margin-bottom:.4rem">同一期里，各家公司在一条语义维度上的读数，最高与最低的各十家。</div><div id="co-rank"></div></div>
+    <div class="box"><h2>公司清单</h2><div class="scroll" id="co-table"></div><div class="hint" id="co-note"></div><div class="hint">点表头排序，点一行打开这家公司。</div></div>
+  </div>
+  <div id="co-detail" style="display:none"></div>
+</section>
+<section id="pg-graph"><h1 class="pg">概念图谱</h1>
+  <div class="toolbar">
+    <span class="tsw" id="gview" title="平面 = 可框选、可拖动节点；地形 = 峰高表示材料量或升温，拱线是簇对关系"><button class="ui on" data-v="flat">平面</button><button class="ui" data-v="terrain">地形</button></span>
+    <input id="gq" placeholder="搜索概念，回车定位" style="min-width:240px">
+    <button class="ui" id="gfit" title="聚焦主要节点并清除选择">聚焦主体</button>
+    <button class="ui" id="gall" title="适配全部节点并清除选择">显示全部</button>
+    <button class="ui" id="gclusters" title="展开或收起主题簇列表" aria-pressed="true" aria-controls="gcluster">收起主题簇</button>
+    <button class="ui" id="gexpand" title="扩大图谱，按 Esc 退出" aria-pressed="false">展开图谱</button>
+    <button class="ui" id="glabels">标签：自动</button>
+    <label for="glevel">层级 <select id="glevel"><option value="auto">自动</option><option value="roots">大簇</option><option value="children">子簇</option></select></label>
+    <label><input type="checkbox" id="gedges" checked> 显示连线</label>
+    <span class="mut" id="gstat"></span>
+  </div>
+  <div id="grelations" role="status" aria-live="polite"></div>
+  <div class="glay" id="glay">
+    <div id="gcluster"><div class="box"><h2>主题簇</h2><div id="gcomms"></div></div></div>
+    <div class="graph-main"><div class="graph-viewport" id="gviewport"><canvas id="gcv" aria-label="概念关系图谱；可使用搜索框定位概念和主题簇按钮查看关联"></canvas></div>
+      <div class="hint">滚轮缩放 · 空白处拖动平移 · 直接拖动节点可重新摆位 · 点击节点看详情</div>
+      <div class="hint">距离是关系的二维近似，不是因果或概率。点击主题簇查看最强关联；勾选框控制淡出。</div>
+      <div class="hint" id="ghierarchy-hint"></div>
+      <div class="legend" id="glegend"></div></div>
+    <div id="gdetail"><button class="ui" id="gclose" title="关闭节点详情">关闭详情</button><div class="box" id="gside"></div></div>
+  </div>
+  <div class="tlay" id="gterrain"><div class="topts" id="gt-opts"></div><div class="tvp"><canvas id="gt-cv" aria-label="概念山脉：每座山是一个链接大簇，每个峰是一个概念；拖动旋转与改俯角"></canvas></div><div class="box tside" id="gt-side"></div></div>
+</section>
+<section id="pg-semantic"><h1 class="pg">语义地图</h1>
+  <div class="toolbar">
+    <span class="tsw" id="sview" title="地形 = 山高表示笔记密度，地表颜色可换成语义维度；时间地层 = 每季一层"><button class="ui on" data-v="flat">平面</button><button class="ui" data-v="terrain">地形</button><button class="ui" data-v="strata">时间地层</button></span>
+    <label for="smode">着色 <select id="smode"><option value="root">语义大簇</option><option value="sub">语义子簇</option><option value="link">链接簇（概念图谱）</option><option value="src">来源类型</option><option value="year">材料年份</option></select></label>
+    <input id="sq" placeholder="搜索笔记标题或路径，回车定位" style="min-width:260px">
+    <label><input type="checkbox" id="shulls" checked> 簇边界</label>
+    <label><input type="checkbox" id="slabels" checked> 簇名</label>
+    <button class="ui" id="sreset" title="回到全图并清除选择">重置视图</button>
+    <label for="svault" class="mut" title="obsidian:// 链接用的库名">库名 <input id="svault" style="width:150px"></label>
+    <span class="mut" id="sstat"></span>
+  </div>
+  <div id="saxis" style="display:none">
+    <div class="saxis-legend"><span id="saxis-neg"></span><i></i><span id="saxis-pos"></span><span class="mut" id="saxis-note"></span><button class="ui" id="saxis-info">看这条轴的两端与各簇位置</button></div>
+  </div>
+  <details id="scustom"><summary>自定义语义维度：填两组锚句，现算全库分数并着色</summary>
+    <div class="scustom-grid">
+      <label>名称 <input id="sc-name" placeholder="如 估值视角—供应链视角" style="width:100%"></label>
+      <label>已保存 <select id="sc-saved" style="width:100%"></select></label>
+      <label>正极名称 <input id="sc-posl" placeholder="如 估值视角" style="width:100%"></label>
+      <label>负极名称 <input id="sc-negl" placeholder="如 供应链视角" style="width:100%"></label>
+      <label>正极锚句（一行一句，1–24 句）<textarea id="sc-pos" rows="6" placeholder="用研究笔记里常见的说法，中英文都可以"></textarea></label>
+      <label>负极锚句（可留空：留空时就是“与正极这组句子有多像”）<textarea id="sc-neg" rows="6"></textarea></label>
+    </div>
+    <div class="toolbar" style="margin:.4rem 0 0"><button class="ui" id="sc-run">计算并着色</button><button class="ui" id="sc-del">删除这条已保存的轴</button><span class="mut" id="sc-stat">锚句只发给 MetaLayer 服务取向量，结果不写入库；锚句保存在本浏览器。</span></div>
+  </details>
+  <div class="slay" id="slay">
+    <div id="sleft"><div class="box" id="slegendbox"><h2>图例</h2><div id="slegend"></div></div><div class="box" id="stree"><h2>语义簇</h2><div id="sclusters"></div></div></div>
+    <div class="graph-viewport" id="sviewport"><canvas id="scv" aria-label="全库语义地图；每个点是一篇笔记，位置由向量相似度决定"></canvas><div id="stip"></div></div>
+    <div class="box" id="sdetail"><div id="sside"><p class="mut">点地图上的一个点看它的近邻；点左侧簇名看该簇与链接簇、目录、时间的对照。</p></div></div>
+  </div>
+  <div class="tlay" id="sterrain"><div class="topts" id="st-opts"></div><div class="tvp"><canvas id="st-cv" aria-label="内容地形或时间地层；拖动旋转与改俯角"></canvas></div><div class="box tside" id="st-side"></div></div>
+  <div id="scontrast"></div>
+</section>
+<section id="pg-cross"><h1 class="pg">对照：概念图谱 × 语义地图</h1>
+  <div class="toolbar">
+    <div id="xtabs"><button class="ui on" data-v="side">并排联动</button><button class="ui" data-v="matrix">对应矩阵</button><button class="ui" data-v="deck">双层视图</button></div>
+    <input id="xq" placeholder="搜概念或笔记标题，回车选第一条" style="min-width:260px" autocomplete="off"><div id="xhits"></div>
+    <label for="xcolor">笔记着色 <select id="xcolor"><option value="l">链接大簇（与左图同色）</option><option value="s">语义大簇</option></select></label>
+    <div id="xdrag" title="按住 Shift 拖动时临时换成另一种"><button class="ui on" data-m="brush">拖动 = 框选</button><button class="ui" data-m="pan">拖动 = 平移</button></div>
+    <button class="ui" id="xclear" title="清除选中">清除选择</button>
+    <span class="mut" id="xstat"></span>
+  </div>
+  <div class="xlay">
+    <div id="xstage">
+      <div class="xpane on" id="x-side">
+        <div class="xhalf"><p class="xcap"><b>概念图谱</b>：一个点 = 一个概念。位置和颜色来自“哪些概念常在同一篇笔记里出现”，与“图谱”页相同。</p><div class="xvp"><canvas id="xcvC" aria-label="概念图谱；点一个概念，右图亮出提到它的笔记"></canvas></div></div>
+        <div class="xhalf"><p class="xcap"><b>语义地图</b>：一个点 = 一篇笔记。位置来自“正文意思相近”，与“语义地图”页相同。</p><div class="xvp"><canvas id="xcvN" aria-label="语义地图；点一篇笔记，左图亮出它提到的概念"></canvas></div></div>
+      </div>
+      <div class="xpane" id="x-matrix"><p class="xcap">行是链接大簇（按概念共现分），列是语义大簇（按正文意思分），格子是同时属于两者的笔记篇数。颜色越深，这一格比“两种分法互不相关”时多出越多倍。一行只亮一格，说明这组概念对应的内容也集中；一行亮好几格，说明同一组概念出现在几类不同内容里。点格子、行名或列名，回到并排联动看对应的笔记。</p><div id="xmatrix" class="scroll"></div></div>
+      <div class="xpane" id="x-deck" data-mode="flat"><div class="xdhead"><span class="tsw" id="xdmode"><button class="ui on" data-d="flat">平面</button><button class="ui" data-d="terrain">地形</button></span><span id="xdtheme"></span></div><p class="xcap xd-flat"><b>双层视图</b>：上层概念图谱，下层语义地图。在画面上左右拖动是旋转，上下拖动是改俯角，双击复位，点一下选中。没有选中时画出最强的簇与簇对应；选中后画出这个对象的连线。两层的坐标互不相关，上下位置没有对应含义，只看连线。图谱里离主体很远的小簇收在平面边缘，边缘一圈的远近不按比例。</p><p class="xcap xd-terrain"><b>双层地形</b>：上层是概念山脉，每座山是一个链接大簇，峰高 = 概念出现在多少篇笔记里；下层是内容地形，每座山是一个语义大簇，山高 = 笔记有多密，颜色随“笔记着色”。没有选中时画出对应矩阵里最强的簇与簇对应；选中后，下层用金色等高线画出这批笔记的分布，上层用金点标出相关概念，右栏与平面视图相同。拖动旋转与改俯角，滚轮缩放，双击复位。<b>上层每个点是一个概念，下层每个点是一篇笔记</b>，都能悬停和点选；点下层的簇名选中语义大簇；放大后名字会越标越多。</p><div class="xvp"><canvas id="xcvD" aria-label="双层视图；拖动旋转与改变俯角"></canvas><canvas id="xcvDT" aria-label="双层地形；拖动旋转与改变俯角"></canvas></div></div>
+      <div id="xlegend"></div>
+    </div>
+    <div class="box" id="xdetail"><div id="xside"></div></div>
+  </div>
+  <div id="xtip"></div>
+</section>
+<section id="pg-evolution"><h1 class="pg">时间演变</h1>
+  <div class="toolbar">
+    <input id="eq" placeholder="输入概念名，如 Example Topic" style="min-width:300px">
+    <select id="epick"></select>
+    <span class="mut" id="estat"></span>
+  </div>
+  <div id="evo"></div>
+</section>
+<section id="pg-rank"><h1 class="pg">语义维度排行</h1>
+  <div class="toolbar">
+    <span class="t-ol">对象</span><span class="tsw" id="rk-kind"><button class="ui on" data-v="concept">概念</button><button class="ui" data-v="semantic">语义簇</button><button class="ui" data-v="cluster">链接簇</button><button class="ui" data-v="folder">目录</button><button class="ui" data-v="note">单篇笔记</button><button class="ui" data-v="day">按日</button><button class="ui" data-v="week">按周</button><button class="ui" data-v="month">按月</button></span>
+    <span class="t-ol">维度</span><span class="tsw" id="rk-axis"></span>
+    <label for="rk-period">期 <select id="rk-period"></select></label>
+    <span class="t-ol">排序</span><span class="tsw" id="rk-sort"><button class="ui on" data-v="value">按读数</button><button class="ui" data-v="bound">保守：按区间</button><button class="ui" data-v="change">较上一期的变化</button><button class="ui" data-v="z">相对自身历史</button></span>
+    <label for="rk-minn">每期至少 <input id="rk-minn" type="number" min="1" step="1" style="width:4.6rem"> 篇</label>
+    <label for="rk-limit">两端各 <input id="rk-limit" type="number" min="1" max="50" step="1" value="10" style="width:4.2rem"> 行</label>
+    <button class="ui" id="rk-run">排行</button>
+    <span class="mut" id="rk-stat"></span>
+  </div>
+  <div class="toolbar">
+    <label for="rk-within">范围 <input id="rk-within" list="rk-dirs" placeholder="目录前缀，多个用分号隔开，如 Journal" style="width:22rem" autocomplete="off"></label><datalist id="rk-dirs"></datalist>
+    <label for="rk-wcl">簇 <select id="rk-wcl" style="max-width:16rem"></select></label>
+    <label for="rk-depth" id="rk-depth-l">目录层数 <input id="rk-depth" type="number" min="1" max="6" step="1" style="width:4.2rem"></label>
+    <label for="rk-from">起 <select id="rk-from"></select></label>
+    <label for="rk-to">止 <select id="rk-to"></select></label>
+    <span id="rk-src"></span>
+  </div>
+  <details id="rk-custom"><summary>自定义维度：用保存过的锚句现算，算完出现在“维度”里</summary>
+    <div class="toolbar" style="margin:.5rem 0 0"><label for="rk-cx-saved">已保存 <select id="rk-cx-saved"></select></label><button class="ui" id="rk-cx-run">现算</button><button class="ui" id="rk-cx-new">去语义地图页写锚句</button><span class="mut" id="rk-cx-stat">锚句只发给 MetaLayer 服务取向量，结果不写入库。</span></div>
+  </details>
+  <div id="rk-out"></div>
+</section>
+<section id="pg-bridges"><h1 class="pg">跨主题桥接</h1><div id="br"></div></section>
+<section id="pg-concept"><h1 class="pg">概念详情</h1>
+  <div class="toolbar"><input id="cq" placeholder="搜索概念" style="min-width:300px"><span class="mut" id="cstat"></span></div>
+  <div id="cc"></div>
+</section>
+</main>
+<script id="DATA" type="application/json">/*DATA*/</script>
+<script>
+/*JS*/
+</script>
+</body></html>
