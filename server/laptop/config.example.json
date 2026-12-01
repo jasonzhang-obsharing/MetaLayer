@@ -1,0 +1,11 @@
+{
+  "listen_port": 18879,
+  "upstream_url": "http://127.0.0.1:8879",
+  "token_file": "~/.local/share/metalayer-bridge/token",
+  "local_folder": "Example Vault",
+  "remote_folder": "Example Vault",
+  "split_routing": false,
+  "miyo_bridge_url": "http://127.0.0.1:8742",
+  "metalayer_v0_routes": ["/v0/recommend", "/v0/search/related"],
+  "timeout_seconds": 60
+}
