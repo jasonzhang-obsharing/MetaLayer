@@ -1,0 +1,38 @@
+version: 1
+axes:
+- id: tone
+  name: 乐观—悲观
+  pos_label: 乐观
+  neg_label: 悲观
+  pos:
+  - The outcome looks promising.
+  - The team expects steady improvement.
+  - 这是一个有希望的结果。
+  neg:
+  - The outcome looks disappointing.
+  - The team expects a setback.
+  - 结果可能不如预期。
+- id: supply_demand
+  name: 供给紧张—供给充足
+  pos_label: 供给紧张
+  neg_label: 供给充足
+  pos:
+  - All workshop seats were taken.
+  - Orders exceed the available stock.
+  - 剩余名额供不应求。
+  neg:
+  - Many workshop seats remained empty.
+  - Stock exceeds current orders.
+  - 剩余名额充足。
+- id: certainty
+  name: 确定—不确定
+  pos_label: 确定
+  neg_label: 不确定
+  pos:
+  - The date is confirmed.
+  - Measurements agree on the result.
+  - 事实已经核实。
+  neg:
+  - The date is provisional.
+  - Measurements leave the result uncertain.
+  - 有关事实有待核实。

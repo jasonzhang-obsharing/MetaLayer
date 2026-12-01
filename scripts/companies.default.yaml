@@ -1,0 +1,19 @@
+version: 1
+thresholds: {folder_notes: 10, mentions: 100}
+roots:
+  - {path: Companies, tier: focus}
+registry: Registry/Companies
+concept_types: {}
+groups: []
+sector_like: []
+generic_dirs: [references, updates, attachments, reports]
+include: []
+exclude: []
+aliases: {}
+units: {}
+peers: {}
+unlisted: []
+ignore_aliases: {}
+require_context: {}
+material_exclude: []
+passage_exclude: []

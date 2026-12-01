@@ -1,0 +1,247 @@
+version: 2
+groups:
+- id: general
+  name: 公司材料
+aspects:
+- id: business
+  name: 业务
+  group: general
+  half_life_months: 12
+  sections:
+  - business
+  - 业务
+  - products and services
+  lens:
+  - business
+  tags:
+  - business
+  questions:
+  - What evidence about products and services appears in the records for {company}?
+  - How has products and services at {company} changed since the previous period?
+  questions_filed:
+  - Which documents give a dated account of products and services at {company}?
+  search:
+  - 0
+  - 1
+  - 2
+  search_zh: '{company} 有哪些与业务有关的材料？'
+- id: demand
+  name: 需求
+  group: general
+  half_life_months: 12
+  sections:
+  - demand
+  - 需求
+  - customer demand
+  lens:
+  - demand
+  tags:
+  - demand
+  questions:
+  - What evidence about customer demand appears in the records for {company}?
+  - How has customer demand at {company} changed since the previous period?
+  questions_filed:
+  - Which documents give a dated account of customer demand at {company}?
+  search:
+  - 0
+  - 1
+  - 2
+  search_zh: '{company} 有哪些与需求有关的材料？'
+- id: competition
+  name: 竞争
+  group: general
+  half_life_months: 12
+  sections:
+  - competition
+  - 竞争
+  - competitive alternatives
+  lens:
+  - competition
+  tags:
+  - competition
+  questions:
+  - What evidence about competitive alternatives appears in the records for {company}?
+  - How has competitive alternatives at {company} changed since the previous period?
+  questions_filed:
+  - Which documents give a dated account of competitive alternatives at {company}?
+  search:
+  - 0
+  - 1
+  - 2
+  search_zh: '{company} 有哪些与竞争有关的材料？'
+- id: product
+  name: 产品
+  group: general
+  half_life_months: 12
+  sections:
+  - product
+  - 产品
+  - product development
+  lens:
+  - product
+  tags:
+  - product
+  questions:
+  - What evidence about product development appears in the records for {company}?
+  - How has product development at {company} changed since the previous period?
+  questions_filed:
+  - Which documents give a dated account of product development at {company}?
+  search:
+  - 0
+  - 1
+  - 2
+  search_zh: '{company} 有哪些与产品有关的材料？'
+- id: operations
+  name: 运营
+  group: general
+  half_life_months: 12
+  sections:
+  - operations
+  - 运营
+  - operations and suppliers
+  lens:
+  - operations
+  tags:
+  - operations
+  questions:
+  - What evidence about operations and suppliers appears in the records for {company}?
+  - How has operations and suppliers at {company} changed since the previous period?
+  questions_filed:
+  - Which documents give a dated account of operations and suppliers at {company}?
+  search:
+  - 0
+  - 1
+  - 2
+  search_zh: '{company} 有哪些与运营有关的材料？'
+- id: financials
+  name: 财务
+  group: general
+  half_life_months: 12
+  sections:
+  - financials
+  - 财务
+  - reported financial results
+  lens:
+  - financials
+  tags:
+  - financials
+  questions:
+  - What evidence about reported financial results appears in the records for {company}?
+  - How has reported financial results at {company} changed since the previous period?
+  questions_filed:
+  - Which documents give a dated account of reported financial results at {company}?
+  search:
+  - 0
+  - 1
+  - 2
+  search_zh: '{company} 有哪些与财务有关的材料？'
+- id: capital
+  name: 资本
+  group: general
+  half_life_months: 12
+  sections:
+  - capital
+  - 资本
+  - capital allocation
+  lens:
+  - capital
+  tags:
+  - capital
+  questions:
+  - What evidence about capital allocation appears in the records for {company}?
+  - How has capital allocation at {company} changed since the previous period?
+  questions_filed:
+  - Which documents give a dated account of capital allocation at {company}?
+  search:
+  - 0
+  - 1
+  - 2
+  search_zh: '{company} 有哪些与资本有关的材料？'
+- id: governance
+  name: 治理
+  group: general
+  half_life_months: 12
+  sections:
+  - governance
+  - 治理
+  - corporate governance
+  lens:
+  - governance
+  tags:
+  - governance
+  questions:
+  - What evidence about corporate governance appears in the records for {company}?
+  - How has corporate governance at {company} changed since the previous period?
+  questions_filed:
+  - Which documents give a dated account of corporate governance at {company}?
+  search:
+  - 0
+  - 1
+  - 2
+  search_zh: '{company} 有哪些与治理有关的材料？'
+- id: mna
+  name: 并购
+  group: general
+  half_life_months: 12
+  sections:
+  - mna
+  - 并购
+  - acquisitions
+  lens:
+  - mna
+  tags:
+  - mna
+  questions:
+  - What evidence about acquisitions appears in the records for {company}?
+  - How has acquisitions at {company} changed since the previous period?
+  questions_filed:
+  - Which documents give a dated account of acquisitions at {company}?
+  search:
+  - 0
+  - 1
+  - 2
+  search_zh: '{company} 有哪些与并购有关的材料？'
+- id: risk
+  name: 风险
+  group: general
+  half_life_months: 12
+  sections:
+  - risk
+  - 风险
+  - risk disclosures
+  lens:
+  - risk
+  tags:
+  - risk
+  questions:
+  - What evidence about risk disclosures appears in the records for {company}?
+  - How has risk disclosures at {company} changed since the previous period?
+  questions_filed:
+  - Which documents give a dated account of risk disclosures at {company}?
+  search:
+  - 0
+  - 1
+  - 2
+  search_zh: '{company} 有哪些与风险有关的材料？'
+- id: valuation
+  name: 估值
+  group: general
+  half_life_months: 12
+  sections:
+  - valuation
+  - 估值
+  - valuation assumptions
+  lens:
+  - valuation
+  tags:
+  - valuation
+  questions:
+  - What evidence about valuation assumptions appears in the records for {company}?
+  - How has valuation assumptions at {company} changed since the previous period?
+  questions_filed:
+  - Which documents give a dated account of valuation assumptions at {company}?
+  search:
+  - 0
+  - 1
+  - 2
+  search_zh: '{company} 有哪些与估值有关的材料？'
