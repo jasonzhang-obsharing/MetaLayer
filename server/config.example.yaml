@@ -1,0 +1,52 @@
+# install.sh fills in the absolute paths and the vault's name.
+vault_path: /path/to/your/vault
+folder_name: Example Vault
+data_dir: ~/.local/share/metalayer-oss/data
+env_file: ~/.local/share/metalayer-oss/secrets.env
+host: 127.0.0.1
+port: 8879
+
+# NumPy keeps vectors on local disk. For Qdrant, provision a separate collection
+# and select qdrant before the first indexing run.
+vector_store: numpy
+qdrant:
+  url: http://127.0.0.1:6333
+  collection: metalayer_public_chunks
+
+embedding:
+  model: voyage-context-4
+  dimension: 1024
+  chunk_size: 1024
+  chunk_overlap: 128
+  batch_docs: 32
+  batch_tokens: 60000
+  tpm_limit: 240000
+  parallel_requests: 2
+  daily_token_budget: 0
+
+index:
+  include: ["**/*.md"]
+  exclude: &excluded
+    - "**/.*/**"
+    - "**/node_modules/**"
+    - "**/attachments/**"
+    - "**/attachment/**"
+    - "**/*.excalidraw.md"
+    - "MetaLayer/**"
+  min_chars: 20
+  debounce_seconds: 10
+
+search:
+  keyword_backend: ripgrep
+  candidates: 400
+  granularity: {copilot: block, mcp: section}
+  rerank: {model: rerank-3, top_n: 30, copilot: false, mcp: true}
+  graph: {enabled: false}
+
+graph:
+  exclude: *excluded
+  rebuild_min_changed: 50
+  rebuild_min_hours: 6
+  audit_hour: 3
+semantic: {enabled: true}
+pair_summaries: {enabled: true, pairs: 150}
