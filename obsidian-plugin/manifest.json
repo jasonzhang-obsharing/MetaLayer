@@ -1,0 +1,9 @@
+{
+  "id": "metalayer-search",
+  "name": "MetaLayer Search",
+  "version": "0.13.1",
+  "minAppVersion": "1.5.0",
+  "description": "Search your Markdown vault with a local MetaLayer server and open matching notes.",
+  "author": "MetaLayer contributors",
+  "isDesktopOnly": true
+}
